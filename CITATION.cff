@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use ExtentPVT, please cite the paper below and Polyp-PVT."
+title: "ExtentPVT: polyp segmentation trained with the lesion sizes that a single-centre dataset is missing"
+type: software
+version: 1.0.0
+license: PolyForm-Noncommercial-1.0.0
+authors:
+  - family-names: Nataraj
+    given-names: Niran
+repository-code: "https://github.com/felirox/ExtentPVT"
+keywords:
+  - polyp segmentation
+  - colonoscopy
+  - lesion size
+  - domain generalisation
+  - external validation
+preferred-citation:
+  type: article
+  title: "ExtentPVT: Lesion-Size Coverage as a Correctable Determinant of Cross-Centre Generalisation in Polyp Segmentation"
+  authors:
+    - family-names: Nataraj
+      given-names: Niran
+    - family-names: Zhang
+      given-names: Zhinan
+    - family-names: Kawashima
+      given-names: Kenji
+  journal: "Submitted to Medical Imaging with Deep Learning (MIDL)"
+  year: 2027
