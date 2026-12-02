@@ -6,12 +6,19 @@
         --out data/realcolon_train --keep-every 3
     python video/make_pseudo_masks.py --harvest data/kumc_harvest --checkpoint checkpoints/extentpvt_s1.pth \\
         --out data/kumc_train --box-fill-limit 0.95
+    python video/make_pseudo_masks.py --harvest data/kumc_harvest --ellipse-only --out data/kumc_ellipses
 
 For each box, ExtentPVT reads a square window centred on the box (side = longer box side / 0.45, at least 64 pixels,
 moved inside the frame) and its prediction (p > 0.5) inside the box enlarged by 10 % becomes the mask. Where that
 mask covers less than 15 % of the box, the ellipse inscribed in the box is used instead. With --box-fill-limit, a
 mask that fills more than that share of the box is also replaced by the ellipse (used for KUMC, where the prediction
 often filled the whole box).
+
+With --ellipse-only, no model is used: every box becomes the ellipse inscribed in it, so a team with box annotations
+only can add frames of the lesion sizes it lacks without drawing masks (step 4 of the size audit). In the paper
+(Appendix D), such labels on the small-lesion training frames bought 73 % of the gain that their masks bought on the
+development centre and 68 % on a fresh centre, Polyp-Box-Seg. Filling the whole box instead did not work (11 %): it
+enlarges each lesion, moving small lesions out of the sizes they were added to cover.
 
 --keep-every K keeps every K-th frame of each polyp, in frame order (a frame belongs to the polyp of its first box);
 the paper uses K = 3 for REAL-Colon, which gives 8 frames per polyp. Writes <out>/images/*.png, <out>/masks/*.png and
@@ -59,6 +66,10 @@ def label_frame(model, rgb: np.ndarray, boxes: list, device, box_fill_limit: flo
     mask = np.zeros((h, w), bool)
     rules = []
     for _, x0, y0, x1, y1 in boxes:
+        if model is None:                                  # --ellipse-only
+            mask |= ellipse((h, w), x0, y0, x1, y1)
+            rules.append("ellipse")
+            continue
         bw, bh = x1 - x0, y1 - y0
         side = int(min(max(max(bw, bh) / WINDOW_FACTOR, MIN_WINDOW), h, w))
         cy, cx = (y0 + y1) / 2, (x0 + x1) / 2
@@ -94,17 +105,20 @@ def frames_to_keep(selection: dict[str, dict], every: int) -> set[str]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--harvest", required=True, help="output folder of harvest_realcolon.py or harvest_kumc.py")
-    ap.add_argument("--checkpoint", required=True, help="ExtentPVT checkpoint (the paper uses seed 1)")
+    ap.add_argument("--checkpoint", help="ExtentPVT checkpoint (the paper uses seed 1); not needed with --ellipse-only")
+    ap.add_argument("--ellipse-only", action="store_true", help="label every box with its inscribed ellipse; no model")
     ap.add_argument("--out", required=True)
     ap.add_argument("--keep-every", type=int, default=1)
     ap.add_argument("--box-fill-limit", type=float, default=None)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
+    if not a.ellipse_only and not a.checkpoint:
+        ap.error("--checkpoint is required unless --ellipse-only is given")
 
     harvest, out = Path(a.harvest), Path(a.out)
     (out / "images").mkdir(parents=True, exist_ok=True)
     (out / "masks").mkdir(exist_ok=True)
-    model, _ = load_model(a.checkpoint, a.device)
+    model = None if a.ellipse_only else load_model(a.checkpoint, a.device)[0]
     selection = {}
     for path in sorted((harvest / "selection").glob("*.json")):
         video = json.loads(path.read_text())

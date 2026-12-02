@@ -50,8 +50,8 @@ ExtentPVT (+3.3 points, 95 % CI [+0.2, +6.7]), and false-positive regions fell f
 | `train.py` | Training of Polyp-PVT, ExtentPVT and ExtentPVT-V |
 | `predict.py` | Segmentation of a folder of images |
 | `evaluate.py`, `compare.py` | Dice and missed lesions by lesion size; paired comparison of two models with a bootstrap over seeds and image clusters |
-| `size_audit.py` | The size audit: coverage of each size band in a training set and in target data, and the gap between them |
-| `video/` | REAL-Colon and KUMC frame selection, the box-to-outline labelling for ExtentPVT-V, and box-level detection on video |
+| `size_audit.py` | The size audit: coverage of each size band in a training set and in target data (masks, or boxes only with `--target-boxes`), and the gap between them |
+| `video/` | REAL-Colon and KUMC frame selection, the box-to-outline labelling for ExtentPVT-V (or box ellipses with `--ellipse-only`, no model needed), and box-level detection on video |
 | `tools/` | Preparation of Kvasir-SEG and PolypGen in the splits used in the paper |
 | `data/splits/` | The frame lists of these splits (names only) |
 | `scripts/` | Setup, checkpoint download and the full training and evaluation sequence of the paper |
