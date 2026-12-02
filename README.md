@@ -7,7 +7,7 @@ Segmentation*.
 
 Polyp segmentation networks are usually trained on a public dataset collected at one hospital, and they lose accuracy
 on data from other hospitals. The paper shows that part of this loss comes from the sizes of the lesions in the
-training data. In Kvasir-SEG, one of the most widely used training sets, only 0.5 % of the polyps cover less than
+training data. In Kvasir-SEG, one of the most widely used training sets, only 0.5 % of the masks cover less than
 1 % of the image; in ETIS-Larib it is 32 %, and at three centres of PolypGen between 6 and 21 %. At a hospital not
 seen in training, five networks trained on Kvasir-SEG scored 33.7 to 44.4 Dice points lower on these small polyps
 than on mid-size ones, and removing or restoring small lesions in the training data moved this accuracy as the sizes
