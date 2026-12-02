@@ -42,6 +42,19 @@ On colonoscopy video from two REAL-Colon centres held out from training (001 and
 diminutive polyps, three seeds), ExtentPVT-V detected 68.5 % of the boxes of these polyps against 65.2 % for
 ExtentPVT (+3.3 points, 95 % CI [+0.2, +6.7]), and false-positive regions fell from 0.85 to 0.57 per frame.
 
+Two further centres, each tested once with its analysis fixed in advance and its lesion-size forecast written from the
+masks before any model was run:
+
+| Centre | Lesions under 2 % | Polyp-PVT Dice | ExtentPVT Dice | Difference (95 % CI) |
+| --- | ---: | ---: | ---: | ---: |
+| FAR-POLYP-SEG (455 patients, unrelated to all training data) | 121 | 64.7 | **71.1** | +6.4 [+3.0, +10.0] |
+| Polyp-Box-Seg (1,145 images, a public set none of our models had used) | 285 | 48.9 | **59.3** | +10.4 [+7.0, +14.3] |
+
+On Polyp-Box-Seg, missed small lesions fell from 25.4 % to 16.1 %. In the same test, 138 KUMC video frames of small
+lesions labelled only by the ellipse in each box beat 138 mid-size ones by +3.8 [+2.3, +5.4] points on lesions under
+2 %, and box ellipses on the PolypGen small-lesion frames bought 68 % of the gain of their masks: a box per lesion is
+enough to add the missing sizes (`video/make_pseudo_masks.py --ellipse-only`).
+
 ## Contents
 
 | Path | Contents |
