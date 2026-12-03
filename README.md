@@ -213,7 +213,7 @@ python predict.py --checkpoint checkpoints/extentpvt_s1.pth --images path/to/ima
 @article{nataraj2027extentpvt,
   title   = {{ExtentPVT}: Lesion-Size Coverage as a Correctable Determinant of Cross-Centre Generalisation in Polyp
              Segmentation},
-  author  = {Nataraj, Niran and Zhang, Zhinan and Kawashima, Kenji},
+  author  = {Nataraj, Niran and Osakabe, Takugo and Zhang, Zhinan and Kawashima, Kenji},
   journal = {Submitted to Medical Imaging with Deep Learning (MIDL)},
   year    = {2027}
 }
