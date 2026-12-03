@@ -148,6 +148,15 @@ python compare.py results/extentpvt_polypgen.csv results/polyp_pvt_polypgen.csv 
 `evaluate.py` prints Dice and the share of missed lesions by size; `compare.py` gives the difference between two
 models with a 95 % bootstrap interval over seeds and clusters of near-duplicate frames.
 
+To check a setup, score the released checkpoints on the Kvasir-SEG test split written by `tools/prepare_kvasir.py`:
+
+```bash
+python evaluate.py --data data/kvasir_test --checkpoint checkpoints/extentpvt_s{1,2,3,4,5}.pth
+```
+
+ExtentPVT and Polyp-PVT both reach a Dice of 93.1 over the 100 images (92.5 and 92.8 on the 48 mid-size lesions).
+The two models differ on small lesions at other centres, not on held-out images of their own training centre.
+
 For video, `video/evaluate_boxes.py` counts a box as detected when the prediction covers at least 10 % of it and
 counts every predicted region that touches no box as a false positive; `video/compare_boxes.py` compares two models
 on the boxes of histology-confirmed diminutive polyps:
