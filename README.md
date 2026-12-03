@@ -160,12 +160,13 @@ python video/evaluate_boxes.py --harvest data/realcolon_test --checkpoint runs/e
 
 ## Size audit
 
-The size audit needs only the masks. It compares the lesion sizes of a training set with those of data from the
-centre where the model will be used:
+The size audit needs only the labels, masks or boxes. It compares the lesion sizes of a training set with those of
+data from the centre where the model will be used:
 
 ```bash
 python size_audit.py --train data/kvasir_train --target data/polypgen_c3c5c6
 python size_audit.py --train data/kvasir_train --target data/polypgen_c3c5c6 --scale-aug random
+python size_audit.py --train data/kvasir_train --target-boxes target_boxes.csv --box-area ellipse
 ```
 
 For each of the ten size bands of the paper it prints the coverage of the training set, the coverage of the target
@@ -173,6 +174,14 @@ data and the gap between them. A positive gap marks sizes that the target data h
 `--scale-aug`, the training masks are passed through the training augmentation, which shows how far an augmentation
 closes the gap before any model is trained. For Kvasir-SEG, random zoom raises the share of training samples with a
 lesion under 1 % of the frame from 0.5 % to about 2.6 %.
+
+Target data labelled with boxes only goes in as a CSV with one row per box (`frame,width,height,x0,y0,x1,y1`; the frame
+column is optional and adds up the boxes of one frame). Read the boxes as their inscribed ellipses (`--box-area
+ellipse`): on eight sets with masks used in the paper, the share of frames under 1 % read this way from tight boxes
+stayed within 1.7 points of the share read from the masks, whereas box area gave about half of it on CVC-ColonDB (6.1
+against 11.8 %). The audit also prints the target's share under 1 % with a 95 % interval. About 100 frames spread over
+many procedures are enough to tell a centre like BKAI-x (10.6 % under 1 %) from one like Kvasir-SEG; frames from a few
+procedures can mislead, because small lesions cluster by procedure.
 
 ## Checkpoints
 
