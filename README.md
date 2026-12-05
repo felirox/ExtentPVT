@@ -21,12 +21,10 @@ to its teachers.
 
 ## Video
 
-<!-- inline video -->
+[![The core of the supplementary video](media/extentpvt_core.gif)](https://github.com/felirox/ExtentPVT/raw/main/media/extentpvt_video.mp4)
 
-[![The supplementary video](media/video_poster.jpg)](https://github.com/felirox/ExtentPVT/raw/main/media/extentpvt_video.mp4)
-
-*The supplementary video (4 min 23 s): the size gap, the experiments that tie it to the small-lesion drop, ExtentPVT
-and its results.*
+*The core of the supplementary video in one minute: the size gap, the small-lesion drop, the removal test, ExtentPVT
+and its held-out results. Click it to download the full video (4 min 23 s).*
 
 ## Results
 

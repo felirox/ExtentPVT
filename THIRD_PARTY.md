@@ -33,5 +33,5 @@ REAL-Colon, which its authors distribute under CC BY-NC-SA 4.0.
 ## Video
 
 `media/extentpvt_video.mp4` shows frames from Kvasir-SEG, PolypGen, BKAI-IGH (Lan et al., 2021)
-and REAL-Colon. The REAL-Colon frames are distributed under CC BY-NC-SA 4.0 and are credited in the video. The video is
+and REAL-Colon; its excerpt `media/extentpvt_core.gif` shows frames from the first three. The REAL-Colon frames are distributed under CC BY-NC-SA 4.0 and are credited in the video. The video is
 not covered by the software license.
