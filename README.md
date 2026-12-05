@@ -3,33 +3,36 @@
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm_Noncommercial-blue)](LICENSE)
 
 Code for *ExtentPVT: Lesion-Size Coverage as a Correctable Determinant of Cross-Centre Generalisation in Polyp
-Segmentation*.
+Segmentation* (MIDL 2027, under review).
 
-Polyp segmentation networks are usually trained on a public dataset collected at one hospital, and they lose accuracy
-on data from other hospitals. The paper shows that part of this loss comes from the sizes of the lesions in the
-training data. In Kvasir-SEG, one of the most widely used training sets, only 0.5 % of the masks cover less than
-1 % of the image; in ETIS-Larib it is 32 %, and at three centres of PolypGen between 6 and 21 %. At a hospital not
-seen in training, five networks trained on Kvasir-SEG scored 33.7 to 44.4 Dice points lower on these small polyps
-than on mid-size ones, and removing or restoring small lesions in the training data moved this accuracy as the sizes
-predict.
+Polyp segmentation networks are usually trained on a single public dataset and often lose accuracy on external
+datasets, recorded from other patients with other equipment. The paper shows that this loss also depends on a largely
+overlooked factor, the sizes of the lesions in the training data. In Kvasir-SEG, one of the most widely used training
+sets, only 0.5 % of the masks cover less than 1 % of the frame, compared with 32 % in ETIS-Larib and 6 to 21 % at
+three centres of PolypGen. On an external dataset, five networks trained on Kvasir-SEG scored 33.7 to 44.4 Dice points
+lower on these small lesions than on mid-size ones, and controlled changes to the training data tie this drop to the
+missing sizes.
 
-ExtentPVT is Polyp-PVT trained with the missing sizes supplied: frames from two other PolypGen centres, random zoom
-out and in, and random colour. The network itself is unchanged, so it has the same size and speed as Polyp-PVT.
-ExtentPVT-V extends the training data with colonoscopy video frames that are annotated with boxes only; ExtentPVT
-turns each box into an outline, and a distillation loss keeps the model close to its teachers.
+ExtentPVT builds on the architecture of Polyp-PVT and restores the missing sizes during training, with frames from two
+other PolypGen centres, random zoom out and in, and random colour. Because these additions act only on the training
+data, ExtentPVT adds no inference cost. ExtentPVT-V extends the training data with colonoscopy video frames that are
+annotated only with boxes: ExtentPVT turns each box into an outline, and a distillation loss keeps the new model close
+to its teachers.
 
 ## Video
 
-[![The supplementary video: the network inside ExtentPVT](media/architecture.gif)](media/extentpvt_video.mp4)
+<!-- inline video -->
 
-*The architecture section of the supplementary video (4 min 10 s, silent). Click the animation for the full
-video.*
+[![The supplementary video](media/video_poster.jpg)](media/extentpvt_video.mp4)
+
+*The supplementary video (4 min 23 s): the size gap, the experiments that tie it to the small-lesion drop, ExtentPVT
+and its results.*
 
 ## Results
 
-Three PolypGen centres held out from all training and development (C3, C5 and C6; 709 frames). Polyp-PVT is the same
-network trained on Kvasir-SEG alone under the same protocol; each model was trained with five seeds. A lesion counts
-as missed when its Dice is below 10.
+At three PolypGen centres held out from all training and development (C3, C5 and C6; 709 frames), ExtentPVT
+substantially outperformed Polyp-PVT trained on Kvasir-SEG under the same protocol. Each model was trained with five
+seeds, and a lesion counts as missed when its Dice is below 10.
 
 | Lesions | Frames | Polyp-PVT Dice | ExtentPVT Dice | Polyp-PVT missed | ExtentPVT missed |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -39,28 +42,30 @@ as missed when its Dice is below 10.
 | All | 709 | 81.3 | **85.1** | 4.6 % | **3.0 %** |
 
 On colonoscopy video from two REAL-Colon centres held out from training (001 and 004; 30 histology-confirmed
-diminutive polyps, three seeds), ExtentPVT-V detected 68.5 % of the boxes of these polyps against 65.2 % for
-ExtentPVT (+3.3 points, 95 % CI [+0.2, +6.7]), and false-positive regions fell from 0.85 to 0.57 per frame.
+diminutive polyps, three seeds), ExtentPVT-V detected 68.5 % of the boxes of these polyps, against 65.2 % for
+ExtentPVT (+3.3 points, 95 % CI [+0.2, +6.7]), and reduced false-positive regions on frames showing a polyp from 0.85
+to 0.57 per frame.
 
-Two further centres, each tested once with its analysis fixed in advance and its lesion-size forecast written from the
-masks before any model was run:
+The gain held on two further test sets, each tested once with its analysis fixed in advance. In both, the size audit
+of the masks had forecast the small-lesion drop before any model was run:
 
-| Centre | Lesions under 2 % | Polyp-PVT Dice | ExtentPVT Dice | Difference (95 % CI) |
+| Test set | Lesions under 2 % | Polyp-PVT Dice | ExtentPVT Dice | Difference (95 % CI) |
 | --- | ---: | ---: | ---: | ---: |
 | FAR-POLYP-SEG (455 patients, unrelated to all training data) | 121 | 64.7 | **71.1** | +6.4 [+3.0, +10.0] |
-| Polyp-Box-Seg (1,145 images, a public set none of our models had used) | 285 | 48.9 | **59.3** | +10.4 [+7.0, +14.3] |
+| Polyp-Box-Seg (1,145 images, a public set that none of our models had used) | 285 | 48.9 | **59.3** | +10.4 [+7.0, +14.3] |
 
-On Polyp-Box-Seg, missed small lesions fell from 25.4 % to 16.1 %. In the same test, 138 KUMC video frames of small
-lesions labelled only by the ellipse in each box beat 138 mid-size ones by +3.8 [+2.3, +5.4] points on lesions under
-2 %, and box ellipses on the PolypGen small-lesion frames bought 68 % of the gain of their masks: a box per lesion is
-enough to add the missing sizes (`video/make_pseudo_masks.py --ellipse-only`).
+On Polyp-Box-Seg, the share of missed small lesions fell from 25.4 % to 16.1 %. In the same test, 138 KUMC video
+frames of small lesions, labelled only by the ellipse inscribed in each box, outperformed 138 frames of mid-size
+lesions by +3.8 [+2.3, +5.4] points on lesions under 2 %, and box ellipses on the PolypGen small-lesion frames achieved
+68 % of the gain of their masks. A box per lesion is therefore enough to add the missing sizes
+(`video/make_pseudo_masks.py --ellipse-only`).
 
 ## Contents
 
 | Path | Contents |
 | --- | --- |
-| `extentpvt/` | The network (Polyp-PVT, loaded from the authors' code), data loading, scale and colour augmentation, losses, lesion extent and size coverage |
-| `train.py` | Training of Polyp-PVT, ExtentPVT and ExtentPVT-V |
+| `extentpvt/` | The network, data loading, scale and colour augmentation, losses, lesion extent and size coverage |
+| `train.py` | Training of ExtentPVT, ExtentPVT-V and the Polyp-PVT comparison |
 | `predict.py` | Segmentation of a folder of images |
 | `evaluate.py`, `compare.py` | Dice and missed lesions by lesion size; paired comparison of two models with a bootstrap over seeds and image clusters |
 | `size_audit.py` | The size audit: coverage of each size band in a training set and in target data (masks, or boxes only with `--target-boxes`), and the gap between them |
@@ -154,7 +159,7 @@ To check a setup, score the released checkpoints on the Kvasir-SEG test split wr
 python evaluate.py --data data/kvasir_test --checkpoint checkpoints/extentpvt_s{1,2,3,4,5}.pth
 ```
 
-ExtentPVT and Polyp-PVT both reach a Dice of 93.1 over the 100 images (92.5 and 92.8 on the 48 mid-size lesions).
+ExtentPVT and Polyp-PVT both reach a Dice of 93.1 over the 100 images.
 The two models differ on small lesions at other centres, not on held-out images of their own training centre.
 
 For video, `video/evaluate_boxes.py` counts a box as detected when the prediction covers at least 10 % of it and

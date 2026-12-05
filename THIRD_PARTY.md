@@ -5,9 +5,9 @@ this repository, and the root license does not replace their terms.
 
 | Project | Use in ExtentPVT | Integration | Terms |
 | --- | --- | --- | --- |
-| [Polyp-PVT](https://github.com/DengPingFan/Polyp-PVT) | The network of ExtentPVT and ExtentPVT-V | Pinned checkout (commit `cd71fbf`) created by `scripts/setup.sh`; imported by `extentpvt/network.py` | The repository has no license file; its code is used from the authors' repository and is not redistributed here |
+| [Polyp-PVT](https://github.com/DengPingFan/Polyp-PVT) | The architecture on which ExtentPVT and ExtentPVT-V build | Pinned checkout (commit `cd71fbf`) created by `scripts/setup.sh`; imported by `extentpvt/network.py` | The repository has no license file; its code is used from the authors' repository and is not redistributed here |
 | [PVT](https://github.com/whai362/PVT) | ImageNet weights of the PVTv2-b2 encoder (`pvt_v2_b2.pth`) | Downloaded by `scripts/setup.sh` | [Apache License 2.0](https://github.com/whai362/PVT/blob/v2/LICENSE) |
-| [timm](https://github.com/huggingface/pytorch-image-models) | Layers used by the PVTv2 encoder of Polyp-PVT | Python dependency | Apache License 2.0 |
+| [timm](https://github.com/huggingface/pytorch-image-models) | Layers of the PVTv2-b2 encoder | Python dependency | Apache License 2.0 |
 
 ## Datasets
 

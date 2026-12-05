@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Train ExtentPVT or ExtentPVT-V.
 
-ExtentPVT is Polyp-PVT trained on Kvasir-SEG and the PolypGen C1/C2 frames, with random-direction scale augmentation
-and colour augmentation:
+ExtentPVT is trained on Kvasir-SEG and the PolypGen C1/C2 frames, with random-direction scale augmentation and
+colour augmentation:
 
     python train.py --train data/kvasir_train data/polypgen_c1c2 --out runs/extentpvt_s1 --seed 1
 

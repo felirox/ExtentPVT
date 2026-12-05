@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """The network of ExtentPVT.
 
-ExtentPVT keeps the network of Polyp-PVT (Dong et al., 2023) unchanged: a PVTv2-b2 encoder, the camouflage
+ExtentPVT builds on the architecture of Polyp-PVT (Dong et al., 2023): a PVTv2-b2 encoder, the camouflage
 identification module (CIM), the cascaded fusion module (CFM) and the similarity aggregation module (SAM). The class
 is imported from the authors' code, which `scripts/setup.sh` checks out into `third_party/Polyp-PVT`; it is not
 copied into this repository. The network returns the CFM map and the SAM map, and their sum is the segmentation.

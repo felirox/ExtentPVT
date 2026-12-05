@@ -16,9 +16,10 @@ often filled the whole box).
 
 With --ellipse-only, no model is used: every box becomes the ellipse inscribed in it, so a team with box annotations
 only can add frames of the lesion sizes it lacks without drawing masks (step 4 of the size audit). In the paper
-(Appendix D), such labels on the small-lesion training frames bought 73 % of the gain that their masks bought on the
-development centre and 68 % on a fresh centre, Polyp-Box-Seg. Filling the whole box instead did not work (11 %): it
-enlarges each lesion, moving small lesions out of the sizes they were added to cover.
+(Appendix D), such labels on the small-lesion training frames recovered 73 % of the gain of their masks on the
+development centre and 68 % on Polyp-Box-Seg, a test set that none of our models had used. Filling the whole box
+instead recovered only 11 %, because it enlarges each lesion and moves small lesions out of the sizes they were added
+to cover.
 
 --keep-every K keeps every K-th frame of each polyp, in frame order (a frame belongs to the polyp of its first box);
 the paper uses K = 3 for REAL-Colon, which gives 8 frames per polyp. Writes <out>/images/*.png, <out>/masks/*.png and
